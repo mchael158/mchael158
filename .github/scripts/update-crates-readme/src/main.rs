@@ -147,24 +147,24 @@ fn render_section(_login: &str, crates: &[CrateItem]) -> String {
     let mut lines = Vec::new();
 
     if crates.is_empty() {
-        lines.push("```text".to_string());
-        lines.push("crates/".to_string());
-        lines.push("└── (empty)".to_string());
+        lines.push("```".to_string());
+        lines.push("📁 crates/".to_string());
+        lines.push("└─ (empty)".to_string());
         lines.push("```".to_string());
     } else {
-        lines.push("```text".to_string());
-        lines.push("crates/".to_string());
+        lines.push("```".to_string());
+        lines.push("📁 crates/".to_string());
         let last = crates.len().saturating_sub(1).min(9);
         for (i, crate_item) in crates.iter().take(10).enumerate() {
-            let branch = if i == last { "└──" } else { "├──" };
+            let branch = if i == last { "└─" } else { "├─" };
             let version = if crate_item.max_version.is_empty() {
                 "-".to_string()
             } else {
                 format!("v{}", crate_item.max_version)
             };
             lines.push(format!(
-                "{branch} {}{version:<8} · ↓{} · [docs] [source]",
-                pad_name(&crate_item.id, 20),
+                "{branch} 📦 {}{version:<8} ↓{}",
+                pad_name(&crate_item.id, 18),
                 format_downloads(crate_item.downloads)
             ));
         }
@@ -172,8 +172,8 @@ fn render_section(_login: &str, crates: &[CrateItem]) -> String {
         lines.push(String::new());
 
         lines.extend([
-            "| path | version | ↓ total | ↓ recent | versions | links |".to_string(),
-            "|---|---|---:|---:|---:|---|".to_string(),
+            "| 📦 path | version | ↓ | recent | ver# | open |".to_string(),
+            "|:---|:---|---:|---:|---:|:---|".to_string(),
         ]);
 
         for crate_item in crates.iter().take(10) {
@@ -213,9 +213,9 @@ fn render_section(_login: &str, crates: &[CrateItem]) -> String {
                     .filter(|d| !d.is_empty())
                     .map(|d| {
                         format!(
-                            "{:<20}# {}",
+                            "📦 {:<18} →  {}",
                             format!("{}/", c.id),
-                            truncate(d, 68)
+                            truncate(d, 64)
                         )
                     })
             })
@@ -223,15 +223,15 @@ fn render_section(_login: &str, crates: &[CrateItem]) -> String {
 
         if !notes.is_empty() {
             lines.push(String::new());
-            lines.push("```text".to_string());
-            lines.push("# crate notes".to_string());
+            lines.push("```".to_string());
+            lines.push("# README snippets inside each crate".to_string());
             lines.extend(notes);
             lines.push("```".to_string());
         }
     }
 
     lines.push(String::new());
-    lines.push(format!("<sub>ls crates/ · synced `{now}`</sub>"));
+    lines.push(format!("<sub>📁 crates/ · last sync `{now}`</sub>"));
     lines.join("\n")
 }
 
