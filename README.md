@@ -70,15 +70,30 @@ async backends, embeddable runtimes, and `no_std` protocols for constrained envi
 ## Published crates
 
 <!-- CRATES-START -->
-<a href="https://crates.io/users/mchael158"><img src="https://img.shields.io/badge/crates.io-mchael158-f74c00?style=flat-square&logo=rust&logoColor=white" alt="crates.io" /></a>
+<a href="https://crates.io/users/mchael158"><img src="https://img.shields.io/badge/crates.io-mchael158-f74c00?style=flat-square&logo=rust&logoColor=white" alt="crates.io" /></a> <img src="https://img.shields.io/badge/published-3-111111?style=flat-square" alt="published" /> <img src="https://img.shields.io/badge/downloads-704-316192?style=flat-square" alt="downloads" />
 
-| Crate | Version | Downloads | Docs |
-|---|---|---:|---|
-| [byteflow-actors](https://crates.io/crates/byteflow-actors) | `0.9.28` | 525 | [docs](https://docs.rs/byteflow-actors) |
-| [psicose](https://crates.io/crates/psicose) | `0.4.3` | 131 | [docs](https://docs.rs/psicose) |
-| [byteflow-io](https://crates.io/crates/byteflow-io) | `0.2.0` | 48 | [docs](https://docs.rs/byteflow-io) |
+<p>
+  <a href="https://crates.io/crates/byteflow-actors"><img src="https://img.shields.io/badge/byteflow--actors-0.9.28-f74c00?style=flat-square&logo=rust&logoColor=white" alt="byteflow-actors" /></a>
+  <a href="https://crates.io/crates/psicose"><img src="https://img.shields.io/badge/psicose-0.4.3-f74c00?style=flat-square&logo=rust&logoColor=white" alt="psicose" /></a>
+  <a href="https://crates.io/crates/byteflow-io"><img src="https://img.shields.io/badge/byteflow--io-0.2.0-f74c00?style=flat-square&logo=rust&logoColor=white" alt="byteflow-io" /></a>
+</p>
 
-<sub>Updated `2026-12-07 22:30 UTC`</sub>
+| Crate | Version | Downloads | Recent | Versions | Links |
+|---|---|---:|---:|---:|---|
+| [byteflow-actors](https://crates.io/crates/byteflow-actors) | `0.9.28` | **525** | 368 | 35 | [docs](https://docs.rs/byteflow-actors) · [source](https://github.com/mchael158/byteflow-actors) |
+| [psicose](https://crates.io/crates/psicose) | `0.4.3` | **131** | 131 | 10 | [docs](https://docs.rs/psicose) · [source](https://github.com/mchael158/PSICOSE) |
+| [byteflow-io](https://crates.io/crates/byteflow-io) | `0.2.0` | **48** | 48 | 4 | [docs](https://docs.rs/byteflow-io) · [source](https://github.com/mchael158/byteflow-io) |
+
+<details>
+<summary>What each crate does</summary>
+
+- **byteflow-actors** — Embeddable flow runtime: M:N scheduler, Atomic Hop (Message+Cap), supervisor — use byteflow::
+- **psicose** — no_std heapless reliable link motor: 4-byte frame, ACK/CRC, window N≤8, P2P Node/PeerLink, LinkFace…
+- **byteflow-io** — Host-side I/O integration layer for the Byteflow runtime
+
+</details>
+
+<sub>Auto-synced from crates.io · `2026-12-08 02:18 UTC`</sub>
 <!-- CRATES-END -->
 
 ---
