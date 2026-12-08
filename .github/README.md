@@ -1,22 +1,68 @@
-# `.github` — automação do perfil
+<pre>
+$ cd ~/mchael158/.github && ls -la
+</pre>
 
-Este diretório mantém o README do perfil sincronizado com o [crates.io](https://crates.io/users/mchael158).
+<table>
+<tr>
+<td width="40%" valign="top">
 
-## O que existe aqui
+```
+📁 .github/
+├─ 📄 README.md          ← you are here
+├─ 📁 workflows/
+│  └─ ⚙️ update-crates-readme.yml
+└─ 📁 scripts/
+   └─ 📁 update-crates-readme/
+      ├─ 📄 Cargo.toml
+      ├─ 📄 Cargo.lock
+      └─ 📁 src/
+         └─ 🦀 main.rs
+```
 
-| Caminho | Função |
-|---|---|
-| `workflows/update-crates-readme.yml` | Action diária + disparo manual |
-| `scripts/update-crates-readme/` | Binário Rust que lê a API e reescreve o bloco de crates |
+</td>
+<td width="60%" valign="top">
 
-## Como funciona
+### 📄 `README.md`
 
-1. Busca as crates públicas do user id `407044` (`mchael158`)
-2. Ordena por downloads
-3. Substitui o conteúdo entre `<!-- CRATES-START -->` e `<!-- CRATES-END -->` no `README.md`
-4. Faz commit automático se houver mudanças
+Automation for the profile workspace.
 
-## Rodar localmente
+Keeps `../README.md` in sync with
+[crates.io/users/mchael158](https://crates.io/users/mchael158).
+
+| | |
+|:---|:---|
+| **owner** | `mchael158` |
+| **user_id** | `407044` |
+| **schedule** | daily `09:00` UTC + manual |
+| **writes** | `<!-- CRATES-START -->` … `<!-- CRATES-END -->` |
+
+</td>
+</tr>
+</table>
+
+---
+
+### ⚙️ `workflows/update-crates-readme.yml`
+
+```
+on:
+  schedule:        "0 9 * * *"
+  workflow_dispatch: true
+
+jobs.sync:
+  1. checkout
+  2. rust toolchain + cargo cache
+  3. cargo run --release  (scripts/update-crates-readme)
+  4. commit README.md only if changed
+```
+
+Run it: **Actions → Sync crates → README → Run workflow**
+
+---
+
+### 🦀 `scripts/update-crates-readme/`
+
+Rust binary. Talks to crates.io, rewrites the profile tree block.
 
 ```powershell
 $env:CRATES_IO_USER_ID = "407044"
@@ -24,11 +70,31 @@ $env:CRATES_IO_USERNAME = "mchael158"
 cargo run --release --manifest-path ".github/scripts/update-crates-readme/Cargo.toml"
 ```
 
-Token (`CRATESIO` / `CRATES_IO_TOKEN`) é opcional — a listagem pública funciona só com o user id.
+| env | required | purpose |
+|:---|:---:|:---|
+| `CRATES_IO_USER_ID` | no* | public listing (`407044`) |
+| `CRATES_IO_USERNAME` | no | display login |
+| `CRATES_IO_TOKEN` / secret `CRATESIO` | no | optional `/me` |
 
-## Secrets
+\*defaults to `407044` if unset.
 
-| Secret | Obrigatório | Uso |
-|---|---|---|
-| `CRATESIO` | Não | Token crates.io (só se quiser `/me`) |
-| `GITHUB_TOKEN` | Automático | Commit via Actions |
+---
+
+### 🔐 secrets/
+
+| name | needed? | used for |
+|:---|:---:|:---|
+| `CRATESIO` | optional | crates.io token |
+| `GITHUB_TOKEN` | auto | commit from Actions |
+
+```
+$ tree .github -L 3
+.github/
+├── README.md
+├── workflows/
+│   └── update-crates-readme.yml
+└── scripts/
+    └── update-crates-readme/
+        ├── Cargo.toml
+        └── src/main.rs
+```
