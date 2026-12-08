@@ -121,13 +121,6 @@ fn fetch_all_crates(
     Ok(crates)
 }
 
-fn shield_label(value: &str) -> String {
-    value
-        .replace('-', "--")
-        .replace('_', "__")
-        .replace(' ', "%20")
-}
-
 fn clean_repo_url(url: &str) -> String {
     url.trim_end_matches(".git").to_string()
 }
@@ -142,45 +135,44 @@ fn truncate(value: &str, max: usize) -> String {
     out
 }
 
-fn render_section(login: &str, crates: &[CrateItem]) -> String {
-    let now = Utc::now().format("%Y-%m-%d %H:%M UTC").to_string();
-    let profile = format!("https://crates.io/users/{login}");
-    let total_downloads: u64 = crates.iter().map(|c| c.downloads).sum();
+fn pad_name(name: &str, width: usize) -> String {
+    if name.len() >= width {
+        return format!("{name}/");
+    }
+    format!("{name}/{}", " ".repeat(width - name.len()))
+}
 
-    let mut lines = vec![
-        format!(
-            "<a href=\"{profile}\"><img src=\"https://img.shields.io/badge/crates.io-{login}-f74c00?style=flat-square&logo=rust&logoColor=white\" alt=\"crates.io\" /></a> \
-<img src=\"https://img.shields.io/badge/published-{count}-111111?style=flat-square\" alt=\"published\" /> \
-<img src=\"https://img.shields.io/badge/downloads-{downloads}-316192?style=flat-square\" alt=\"downloads\" />",
-            count = crates.len(),
-            downloads = shield_label(&format_downloads(total_downloads))
-        ),
-        String::new(),
-    ];
+fn render_section(_login: &str, crates: &[CrateItem]) -> String {
+    let now = Utc::now().format("%Y-%m-%d %H:%M UTC").to_string();
+    let mut lines = Vec::new();
 
     if crates.is_empty() {
-        lines.push("_No published crates found._".to_string());
+        lines.push("```text".to_string());
+        lines.push("crates/".to_string());
+        lines.push("└── (empty)".to_string());
+        lines.push("```".to_string());
     } else {
-        lines.push("<p>".to_string());
-        for crate_item in crates.iter().take(8) {
-            let name = &crate_item.id;
-            let crate_url = format!("https://crates.io/crates/{name}");
+        lines.push("```text".to_string());
+        lines.push("crates/".to_string());
+        let last = crates.len().saturating_sub(1).min(9);
+        for (i, crate_item) in crates.iter().take(10).enumerate() {
+            let branch = if i == last { "└──" } else { "├──" };
             let version = if crate_item.max_version.is_empty() {
                 "-".to_string()
             } else {
-                crate_item.max_version.clone()
+                format!("v{}", crate_item.max_version)
             };
             lines.push(format!(
-                "  <a href=\"{crate_url}\"><img src=\"https://img.shields.io/badge/{label}-{version}-f74c00?style=flat-square&logo=rust&logoColor=white\" alt=\"{name}\" /></a>",
-                label = shield_label(name),
-                version = shield_label(&version)
+                "{branch} {}{version:<8} · ↓{} · [docs] [source]",
+                pad_name(&crate_item.id, 20),
+                format_downloads(crate_item.downloads)
             ));
         }
-        lines.push("</p>".to_string());
+        lines.push("```".to_string());
         lines.push(String::new());
 
         lines.extend([
-            "| Crate | Version | Downloads | Recent | Versions | Links |".to_string(),
+            "| path | version | ↓ total | ↓ recent | versions | links |".to_string(),
             "|---|---|---:|---:|---:|---|".to_string(),
         ]);
 
@@ -199,11 +191,11 @@ fn render_section(login: &str, crates: &[CrateItem]) -> String {
 
             let mut links = vec![format!("[docs]({docs_url})")];
             if let Some(repo) = crate_item.repository.as_deref() {
-                links.push(format!("[source]({})", clean_repo_url(repo)));
+                links.push(format!("[src]({})", clean_repo_url(repo)));
             }
 
             lines.push(format!(
-                "| [{name}]({crate_url}) | `{version}` | **{}** | {} | {} | {} |",
+                "| [{name}/]({crate_url}) | `{version}` | **{}** | {} | {} | {} |",
                 format_downloads(crate_item.downloads),
                 format_downloads(crate_item.recent_downloads),
                 crate_item.num_versions,
@@ -219,25 +211,27 @@ fn render_section(login: &str, crates: &[CrateItem]) -> String {
                     .as_deref()
                     .map(str::trim)
                     .filter(|d| !d.is_empty())
-                    .map(|d| format!("- **{}** — {}", c.id, truncate(d, 100)))
+                    .map(|d| {
+                        format!(
+                            "{:<20}# {}",
+                            format!("{}/", c.id),
+                            truncate(d, 68)
+                        )
+                    })
             })
             .collect();
 
         if !notes.is_empty() {
             lines.push(String::new());
-            lines.push("<details>".to_string());
-            lines.push("<summary>What each crate does</summary>".to_string());
-            lines.push(String::new());
+            lines.push("```text".to_string());
+            lines.push("# crate notes".to_string());
             lines.extend(notes);
-            lines.push(String::new());
-            lines.push("</details>".to_string());
+            lines.push("```".to_string());
         }
     }
 
     lines.push(String::new());
-    lines.push(format!(
-        "<sub>Auto-synced from crates.io · `{now}`</sub>"
-    ));
+    lines.push(format!("<sub>ls crates/ · synced `{now}`</sub>"));
     lines.join("\n")
 }
 
