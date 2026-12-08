@@ -111,17 +111,6 @@ cargo run --release --manifest-path ".github/scripts/update-crates-readme/Cargo.
 
 ---
 
-<p>
-  <img src="https://img.shields.io/badge/🔐_secrets-DC382D?style=for-the-badge&labelColor=0b0d10" alt="secrets" />
-</p>
-
-| name | needed? | used for |
-|:---|:---:|:---|
-| 🔑 `CRATESIO` | optional | crates.io token |
-| 🤖 `GITHUB_TOKEN` | auto | commit from Actions |
-
----
-
 <p align="center">
   <img src="https://skillicons.dev/icons?i=rust,githubactions,git,linux,docker" />
 </p>
