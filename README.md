@@ -101,7 +101,7 @@ no_std protocols for constrained devices.
 📦 byteflow-io/       →  Host-side I/O integration layer for the Byteflow runtime
 ```
 
-<sub>📁 crates/ · last sync `2026-12-08 03:05 UTC`</sub>
+<sub>📁 crates/ · last sync `2026-12-08 21:09 UTC`</sub>
 <!-- CRATES-END -->
 
 ---
