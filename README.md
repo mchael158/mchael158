@@ -83,25 +83,28 @@ no_std protocols for constrained devices.
 <!-- CRATES-START -->
 ```
 📁 crates/
-├─ 📦 byteflow-actors/   v0.9.28  ↓526
+├─ 📦 byteflow-actors/   v0.9.28  ↓527
 ├─ 📦 psicose/           v0.4.3   ↓131
-└─ 📦 byteflow-io/       v0.2.0   ↓48
+├─ 📦 byteflow-io/       v0.2.0   ↓48
+└─ 📦 omnicontext/       v0.1.0   ↓0
 ```
 
 | 📦 path | version | ↓ | recent | ver# | open |
 |:---|:---|---:|---:|---:|:---|
-| [byteflow-actors/](https://crates.io/crates/byteflow-actors) | `0.9.28` | **526** | 359 | 35 | [docs](https://docs.rs/byteflow-actors) · [src](https://github.com/mchael158/byteflow-actors) |
+| [byteflow-actors/](https://crates.io/crates/byteflow-actors) | `0.9.28` | **527** | 349 | 35 | [docs](https://docs.rs/byteflow-actors) · [src](https://github.com/mchael158/byteflow-actors) |
 | [psicose/](https://crates.io/crates/psicose) | `0.4.3` | **131** | 67 | 10 | [docs](https://docs.rs/psicose) · [src](https://github.com/mchael158/PSICOSE) |
 | [byteflow-io/](https://crates.io/crates/byteflow-io) | `0.2.0` | **48** | 48 | 4 | [docs](https://docs.rs/byteflow-io) · [src](https://github.com/mchael158/byteflow-io) |
+| [omnicontext/](https://crates.io/crates/omnicontext) | `0.1.0` | **0** | 0 | 1 | [docs](https://docs.rs/omnicontext) · [src](https://github.com/mchael158/omnicontext) |
 
 ```
 # README snippets inside each crate
 📦 byteflow-actors/   →  Embeddable flow runtime: M:N scheduler, Atomic Hop (Message+Cap…
 📦 psicose/           →  no_std heapless reliable link motor: 4-byte frame, ACK/CRC, win…
 📦 byteflow-io/       →  Host-side I/O integration layer for the Byteflow runtime
+📦 omnicontext/       →  Cooperative execution scopes with cancellation, deadlines, budg…
 ```
 
-<sub>📁 crates/ · last sync `2026-12-12 02:10 UTC`</sub>
+<sub>📁 crates/ · last sync `2026-12-13 00:54 UTC`</sub>
 <!-- CRATES-END -->
 
 ---
