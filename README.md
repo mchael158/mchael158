@@ -91,8 +91,8 @@ no_std protocols for constrained devices.
 
 | 📦 path | version | ↓ | recent | ver# | open |
 |:---|:---|---:|---:|---:|:---|
-| [byteflow-actors/](https://crates.io/crates/byteflow-actors) | `0.9.28` | **530** | 319 | 35 | [docs](https://docs.rs/byteflow-actors) · [src](https://github.com/mchael158/byteflow-actors) |
-| [psicose/](https://crates.io/crates/psicose) | `0.4.3` | **131** | 52 | 10 | [docs](https://docs.rs/psicose) · [src](https://github.com/mchael158/PSICOSE) |
+| [byteflow-actors/](https://crates.io/crates/byteflow-actors) | `0.9.28` | **530** | 307 | 35 | [docs](https://docs.rs/byteflow-actors) · [src](https://github.com/mchael158/byteflow-actors) |
+| [psicose/](https://crates.io/crates/psicose) | `0.4.3` | **131** | 48 | 10 | [docs](https://docs.rs/psicose) · [src](https://github.com/mchael158/PSICOSE) |
 | [byteflow-io/](https://crates.io/crates/byteflow-io) | `0.2.0` | **48** | 48 | 4 | [docs](https://docs.rs/byteflow-io) · [src](https://github.com/mchael158/byteflow-io) |
 | [omnicontext/](https://crates.io/crates/omnicontext) | `0.1.2` | **5** | 5 | 2 | [docs](https://docs.rs/omnicontext) · [src](https://github.com/mchael158/omnicontext) |
 
@@ -104,7 +104,7 @@ no_std protocols for constrained devices.
 📦 omnicontext/       →  Cooperative execution scopes with cancellation, deadlines, budg…
 ```
 
-<sub>📁 crates/ · last sync `2026-12-20 15:02 UTC`</sub>
+<sub>📁 crates/ · last sync `2026-12-21 18:38 UTC`</sub>
 <!-- CRATES-END -->
 
 ---
