@@ -104,7 +104,7 @@ no_std protocols for constrained devices.
 📦 omnicontext/       →  Cooperative execution scopes with cancellation, deadlines, budg…
 ```
 
-<sub>📁 crates/ · last sync `2026-12-29 16:57 UTC`</sub>
+<sub>📁 crates/ · last sync `2026-12-30 16:49 UTC`</sub>
 <!-- CRATES-END -->
 
 ---
